@@ -53,15 +53,15 @@ def convert_float32_to_float16(vector_or_scalar, /):
     if isinstance(vector_or_scalar, p.port_float32_t):
         return p.port_uint16_t(to_float16(vector_or_scalar.value))
     elif isinstance(vector_or_scalar, p.port_float32_v2_t):
-        return p.port_uint16_v2_t([to_float16(cmp) for cmp in vector_or_scalar.s])
+        return p.port_uint16_v2_t(*[to_float16(cmp) for cmp in vector_or_scalar.s])
     elif isinstance(vector_or_scalar, p.port_float32_v3_t):
-        return p.port_uint16_v3_t([to_float16(cmp) for cmp in vector_or_scalar.s])
+        return p.port_uint16_v3_t(*[to_float16(cmp) for cmp in vector_or_scalar.s])
     elif isinstance(vector_or_scalar, p.port_float32_v4_t):
-        return p.port_uint16_v4_t([to_float16(cmp) for cmp in vector_or_scalar.s])
+        return p.port_uint16_v4_t(*[to_float16(cmp) for cmp in vector_or_scalar.s])
     elif isinstance(vector_or_scalar, p.port_float32_v8_t):
-        return p.port_uint16_v8_t([to_float16(cmp) for cmp in vector_or_scalar.s])
+        return p.port_uint16_v8_t(*[to_float16(cmp) for cmp in vector_or_scalar.s])
     elif isinstance(vector_or_scalar, p.port_float32_v16_t):
-        return p.port_uint16_v16_t([to_float16(cmp) for cmp in vector_or_scalar.s])
+        return p.port_uint16_v16_t(*[to_float16(cmp) for cmp in vector_or_scalar.s])
     else:
         raise TypeError
 
@@ -72,13 +72,13 @@ def convert_float16_to_float32(vector_or_scalar, /):
     if isinstance(vector_or_scalar, p.port_uint16_t):
         return p.port_float32_t(from_float16(vector_or_scalar.value))
     elif isinstance(vector_or_scalar, p.port_uint16_v2_t):
-        return p.port_float32_v2_t([from_float16(cmp) for cmp in vector_or_scalar.s])
+        return p.port_float32_v2_t(*[from_float16(cmp) for cmp in vector_or_scalar.s])
     elif isinstance(vector_or_scalar, p.port_uint16_v3_t):
-        return p.port_float32_v3_t([from_float16(cmp) for cmp in vector_or_scalar.s])
+        return p.port_float32_v3_t(*[from_float16(cmp) for cmp in vector_or_scalar.s])
     elif isinstance(vector_or_scalar, p.port_uint16_v4_t):
-        return p.port_float32_v4_t([from_float16(cmp) for cmp in vector_or_scalar.s])
+        return p.port_float32_v4_t(*[from_float16(cmp) for cmp in vector_or_scalar.s])
     elif isinstance(vector_or_scalar, p.port_uint16_v8_t):
-        return p.port_float32_v8_t([from_float16(cmp) for cmp in vector_or_scalar.s])
+        return p.port_float32_v8_t(*[from_float16(cmp) for cmp in vector_or_scalar.s])
     elif isinstance(vector_or_scalar, p.port_uint16_v16_t):
-        return p.port_float32_v16_t([from_float16(cmp) for cmp in vector_or_scalar.s])
+        return p.port_float32_v16_t(*[from_float16(cmp) for cmp in vector_or_scalar.s])
 
